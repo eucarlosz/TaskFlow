@@ -4,25 +4,28 @@ on:
   push:
     branches:
       - main
+      - develop
 
   pull_request:
     branches:
       - main
+      - develop
+
+  workflow_dispatch:
 
 jobs:
   testes:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Baixar o projeto
         uses: actions/checkout@v4
 
       - name: Instalar Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.12"
+          cache: pip
 
       - name: Instalar dependências
         run: |
@@ -30,5 +33,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Executar testes
-        run: |
-          python -m pytest -v
+        run: python -m pytest -v

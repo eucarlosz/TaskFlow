@@ -1,2 +1,27 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Variáveis de ambiente (nunca versionar segredos)
+.env
+.env.*
+!.env.example
+
+# Node / Next.js (frontend, a partir da 2.2)
+node_modules/
+.next/
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
