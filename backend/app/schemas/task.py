@@ -1,4 +1,3 @@
-
 from datetime import datetime
 from enum import Enum
 
@@ -18,10 +17,20 @@ class TaskPriority(str, Enum):
 
 
 class TaskBase(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+    )
 
-    title: str = Field(min_length=1, max_length=150)
-    description: str = Field(default="", max_length=2000)
+    title: str = Field(
+        min_length=1,
+        max_length=150,
+    )
+
+    description: str = Field(
+        default="",
+        max_length=2000,
+    )
+
     priority: TaskPriority = TaskPriority.MEDIUM
     status: TaskStatus = TaskStatus.PENDING
 
@@ -31,19 +40,31 @@ class TaskCreate(TaskBase):
 
 
 class TaskUpdate(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+    )
 
     title: str | None = Field(
-        default=None, min_length=1, max_length=150
+        default=None,
+        min_length=1,
+        max_length=150,
     )
+
     description: str | None = Field(
-        default=None, max_length=2000
+        default=None,
+        max_length=2000,
     )
+
     priority: TaskPriority | None = None
     status: TaskStatus | None = None
 
 
 class TaskResponse(TaskBase):
+    model_config = ConfigDict(
+        from_attributes=True,
+        str_strip_whitespace=True,
+    )
+
     id: int
     created_at: datetime
     updated_at: datetime

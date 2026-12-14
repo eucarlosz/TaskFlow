@@ -1,22 +1,24 @@
-
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
-from backend.app.api.routes import tasks
+from backend.app.api.dependencies import get_task_service
 from backend.app.repositories.task_repository import TaskRepository
 from backend.app.services.task_service import TaskService
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client():
     repository = TaskRepository()
     service = TaskService(repository)
 
-    monkeypatch.setattr(tasks, "task_service", service)
+    app.dependency_overrides[get_task_service] = lambda: service
 
-    with TestClient(app) as test_client:
-        yield test_client
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+    finally:
+        app.dependency_overrides.pop(get_task_service, None)
 
 
 @pytest.fixture

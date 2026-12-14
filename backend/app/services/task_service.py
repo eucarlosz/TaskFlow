@@ -1,24 +1,29 @@
-
-from backend.app.repositories.task_repository import (
-    TaskRepository,
-    task_repository,
+from backend.app.repositories.task_repository import TaskRepository
+from backend.app.repositories.postgres_task_repository import (
+    PostgresTaskRepository,
 )
 from backend.app.schemas.task import (
     TaskCreate,
-    TaskUpdate,
     TaskResponse,
+    TaskUpdate,
 )
 
 
 class TaskNotFoundError(Exception):
+
     def __init__(self, task_id: int):
         self.task_id = task_id
-        super().__init__(f"Tarefa {task_id} não encontrada.")
+        super().__init__(
+            f"Tarefa {task_id} não encontrada."
+        )
 
 
 class TaskService:
 
-    def __init__(self, repository: TaskRepository):
+    def __init__(
+        self,
+        repository: TaskRepository | PostgresTaskRepository,
+    ):
         self.repository = repository
 
     def list_tasks(self) -> list[TaskResponse]:
@@ -53,6 +58,3 @@ class TaskService:
 
         if not deleted:
             raise TaskNotFoundError(task_id)
-
-
-task_service = TaskService(task_repository)
