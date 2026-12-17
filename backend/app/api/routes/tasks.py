@@ -8,22 +8,29 @@ from fastapi import (
     status,
 )
 
-from backend.app.api.dependencies import get_task_service
+from backend.app.api.dependencies import (
+    get_task_service,
+    get_current_user,
+)
+
 from backend.app.schemas.task import (
     TaskCreate,
     TaskResponse,
     TaskUpdate,
 )
+
 from backend.app.services.task_service import (
-    TaskNotFoundError,
     TaskService,
+    TaskNotFoundError,
 )
 
 
 router = APIRouter(
     prefix="/tasks",
     tags=["Tasks"],
+    dependencies=[Depends(get_current_user)],
 )
+
 
 TaskServiceDependency = Annotated[
     TaskService,
@@ -31,12 +38,20 @@ TaskServiceDependency = Annotated[
 ]
 
 
-@router.get("/", response_model=list[TaskResponse])
-def list_tasks(service: TaskServiceDependency):
+@router.get(
+    "/",
+    response_model=list[TaskResponse],
+)
+def list_tasks(
+    service: TaskServiceDependency,
+):
     return service.list_tasks()
 
 
-@router.get("/{task_id}", response_model=TaskResponse)
+@router.get(
+    "/{task_id}",
+    response_model=TaskResponse,
+)
 def get_task(
     task_id: int,
     service: TaskServiceDependency,
@@ -94,12 +109,12 @@ def delete_task(
     try:
         service.delete_task(task_id)
 
+        return Response(
+            status_code=status.HTTP_204_NO_CONTENT
+        )
+
     except TaskNotFoundError as error:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(error),
         ) from error
-
-    return Response(
-        status_code=status.HTTP_204_NO_CONTENT,
-    )

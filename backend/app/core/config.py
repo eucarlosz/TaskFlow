@@ -1,10 +1,14 @@
 from functools import lru_cache
+from typing import Literal
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
 
 class Settings(BaseSettings):
+
+    # Application
     APP_NAME: str = "TaskFlow API"
     APP_VERSION: str = "2.0.0"
     APP_DESCRIPTION: str = (
@@ -14,12 +18,20 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     DEBUG: bool = False
 
-    # PostgreSQL
+    # Database
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
     DB_NAME: str = "taskflow"
     DB_USER: str = "taskflow_user"
     DB_PASSWORD: str = ""
+
+    # Authentication and security
+    JWT_SECRET_KEY: SecretStr | None = None
+    JWT_ALGORITHM: Literal["HS256"] = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(
+        default=30,
+        gt=0,
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",

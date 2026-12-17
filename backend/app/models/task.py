@@ -1,10 +1,22 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Enum, String, Text, func
+from sqlalchemy import (
+    DateTime,
+    Enum,
+    ForeignKey,
+    String,
+    Text,
+    func,
+)
+
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db.base import Base
-from backend.app.schemas.task import TaskPriority, TaskStatus
+
+from backend.app.schemas.task import (
+    TaskPriority,
+    TaskStatus,
+)
 
 
 class Task(Base):
@@ -14,6 +26,16 @@ class Task(Base):
         primary_key=True,
         autoincrement=True,
     )
+
+    owner_id: Mapped[int] = mapped_column(
+    ForeignKey(
+        "users.id",
+        name="fk_tasks_owner_id_users",
+        ondelete="RESTRICT",
+    ),
+    nullable=False,
+    index=True,
+)
 
     title: Mapped[str] = mapped_column(
         String(150),
@@ -30,7 +52,9 @@ class Task(Base):
         Enum(
             TaskPriority,
             name="task_priority",
-            values_callable=lambda enum: [item.value for item in enum],
+            values_callable=lambda enum: [
+                item.value for item in enum
+            ],
         ),
         nullable=False,
         default=TaskPriority.MEDIUM,
@@ -40,7 +64,9 @@ class Task(Base):
         Enum(
             TaskStatus,
             name="task_status",
-            values_callable=lambda enum: [item.value for item in enum],
+            values_callable=lambda enum: [
+                item.value for item in enum
+            ],
         ),
         nullable=False,
         default=TaskStatus.PENDING,
