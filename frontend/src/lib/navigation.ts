@@ -35,7 +35,7 @@ export const workspaceNavigation: NavigationItem[] = [
     label: "Kanban",
     href: "/dashboard/kanban",
     icon: Kanban,
-    available: false,
+    available: true,
   },
   {
     label: "Projetos",

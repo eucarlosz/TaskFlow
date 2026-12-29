@@ -30,6 +30,7 @@ import type {
 
 interface TaskFormProps {
   task?: Task;
+  initialStatus?: TaskStatus;
   onClose: () => void;
   onSubmit: (data: CreateTaskData) => Promise<void>;
 }
@@ -44,6 +45,7 @@ const fieldClass = `
 `;
 
 export function TaskForm({
+  initialStatus = "pending",
   task,
   onClose,
   onSubmit,
@@ -63,7 +65,7 @@ export function TaskForm({
     useState<TaskPriority>(task?.priority ?? "medium");
 
   const [status, setStatus] =
-    useState<TaskStatus>(task?.status ?? "pending");
+    useState<TaskStatus>(task?.status ?? initialStatus);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
