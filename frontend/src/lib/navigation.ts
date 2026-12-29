@@ -1,5 +1,4 @@
-
-import {
+﻿import {
   LayoutDashboard,
   ListTodo,
   Kanban,
@@ -30,7 +29,7 @@ export const workspaceNavigation: NavigationItem[] = [
     label: "Minhas tarefas",
     href: "/dashboard/tasks",
     icon: ListTodo,
-    available: false,
+    available: true,
   },
   {
     label: "Kanban",

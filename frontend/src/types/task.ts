@@ -1,5 +1,4 @@
-
-export type TaskStatus =
+﻿export type TaskStatus =
   | "pending"
   | "in_progress"
   | "completed";
@@ -25,4 +24,33 @@ export interface TaskStats {
   inProgress: number;
   completed: number;
   completionRate: number;
+}
+
+export interface CreateTaskData {
+  title: string;
+  description: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+}
+
+export type UpdateTaskData =
+  Partial<CreateTaskData>;
+
+export type TaskStatusFilter =
+  TaskStatus | "all";
+
+export type TaskPriorityFilter =
+  TaskPriority | "all";
+
+export type TaskSort =
+  | "newest"
+  | "oldest"
+  | "priority"
+  | "title";
+
+export interface TaskFilters {
+  search: string;
+  status: TaskStatusFilter;
+  priority: TaskPriorityFilter;
+  sort: TaskSort;
 }
