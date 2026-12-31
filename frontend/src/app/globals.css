@@ -211,3 +211,147 @@ a {
 [data-theme="light"] .taskflow-moon {
   display: block;
 }
+
+/* TASKFLOW DATEPICKER */
+
+.taskflow-datepicker {
+  --rdp-accent-color: var(--primary);
+  --rdp-accent-background-color: var(--surface-hover);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  width: 100%;
+  font-size: 13px;
+}
+
+.taskflow-datepicker .rdp-month {
+  width: 100%;
+}
+
+.taskflow-datepicker .rdp-month_grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+
+.taskflow-datepicker .rdp-month_caption {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding-right: 76px;
+}
+
+.taskflow-datepicker .rdp-dropdowns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.taskflow-datepicker .rdp-dropdown {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 6px;
+  font-size: 12px;
+}
+
+.taskflow-datepicker .rdp-caption_label {
+  display: none;
+}
+
+.taskflow-datepicker .rdp-months {
+  position: relative;
+}
+
+.taskflow-datepicker .rdp-nav {
+  position: absolute;
+  right: 0;
+  top: 3px;
+  display: flex;
+  gap: 4px;
+}
+
+.taskflow-datepicker .rdp-button_previous,
+.taskflow-datepicker .rdp-button_next {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--muted);
+  transition: background 150ms;
+}
+
+.taskflow-datepicker .rdp-button_previous:hover,
+.taskflow-datepicker .rdp-button_next:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+.taskflow-datepicker .rdp-chevron {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.taskflow-datepicker .rdp-weekday {
+  height: 32px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.taskflow-datepicker .rdp-day_button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--foreground);
+  transition: background 150ms, color 150ms;
+}
+
+.taskflow-datepicker .rdp-day_button:hover {
+  background: var(--surface-hover);
+}
+
+.taskflow-datepicker .rdp-outside .rdp-day_button {
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+.taskflow-datepicker .rdp-today .rdp-day_button {
+  border-color: var(--primary);
+  color: var(--primary-light);
+  font-weight: 700;
+}
+
+.taskflow-datepicker .rdp-selected .rdp-day_button {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.taskflow-datepicker .rdp-day_button:focus-visible,
+.taskflow-datepicker button:focus-visible,
+.taskflow-datepicker select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.taskflow-datepicker button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taskflow-datepicker * {
+    transition: none !important;
+  }
+}

@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { Check, FolderKanban, Palette, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 
 import {
   PROJECT_COLORS,
@@ -252,7 +253,7 @@ export function ProjectForm({
             </div>
           </fieldset>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <div>
               <label
                 htmlFor="project-status"
@@ -289,15 +290,11 @@ export function ProjectForm({
                 Prazo
               </label>
 
-              <input
+              <DatePicker
                 id="project-due-date"
-                type="date"
                 value={dueDate}
-                onChange={(event) =>
-                  setDueDate(event.target.value)
-                }
+                onChange={setDueDate}
                 disabled={loading}
-                className={fieldClass}
               />
             </div>
           </div>

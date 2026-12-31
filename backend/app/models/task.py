@@ -1,6 +1,7 @@
-﻿from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
+    Date,
     DateTime,
     Enum,
     ForeignKey,
@@ -86,6 +87,12 @@ class Task(Base):
         ),
         nullable=False,
         default=TaskStatus.PENDING,
+    )
+
+    due_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True,
+        index=True,
     )
 
     created_at: Mapped[datetime] = mapped_column(

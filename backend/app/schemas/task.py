@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+from datetime import date, datetime
 from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -34,6 +34,8 @@ class TaskBase(BaseModel):
     priority: TaskPriority = TaskPriority.MEDIUM
     status: TaskStatus = TaskStatus.PENDING
 
+    due_date: date | None = None
+
     project_id: int | None = Field(
         default=None,
         ge=1,
@@ -63,6 +65,8 @@ class TaskUpdate(BaseModel):
 
     priority: TaskPriority | None = None
     status: TaskStatus | None = None
+
+    due_date: date | None = None
 
     project_id: int | None = Field(
         default=None,

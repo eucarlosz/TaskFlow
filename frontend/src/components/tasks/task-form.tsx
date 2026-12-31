@@ -6,6 +6,7 @@ import type { FormEvent } from "react";
 import {
   X,
   ClipboardPlus,
+
   AlertCircle,
   Plus,
   Pencil,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { ProjectSelect } from "@/components/tasks/project-select";
 import type { Project } from "@/types/project";
 
@@ -34,6 +36,7 @@ interface TaskFormProps {
   projects: Project[];
   task?: Task;
   initialStatus?: TaskStatus;
+  initialDueDate?: string;
   onClose: () => void;
   onSubmit: (data: CreateTaskData) => Promise<void>;
 }
@@ -50,6 +53,7 @@ const fieldClass = `
 export function TaskForm({
   projects,
   initialStatus = "pending",
+  initialDueDate = "",
   task,
   onClose,
   onSubmit,
@@ -73,6 +77,9 @@ export function TaskForm({
 
   const [projectId, setProjectId] =
     useState<number | null>(task?.project_id ?? null);
+
+  const [dueDate, setDueDate] =
+    useState(task ? (task.due_date ?? "") : initialDueDate);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -109,6 +116,7 @@ export function TaskForm({
         title: title.trim(),
         description: description.trim(),
         project_id: projectId,
+        due_date: dueDate || null,
         priority,
         status,
       });
@@ -231,6 +239,42 @@ export function TaskForm({
           onChange={setProjectId}
           disabled={loading}
         />
+
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <label
+              htmlFor="task-due-date"
+              className="text-sm font-medium"
+            >
+              Prazo da tarefa
+              <span className="ml-2 text-xs font-normal text-muted">
+                Opcional
+              </span>
+            </label>
+
+            {dueDate && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => setDueDate("")}
+                className="text-xs text-muted transition-colors hover:text-danger"
+              >
+                Remover prazo
+              </button>
+            )}
+          </div>
+
+          <DatePicker
+            id="task-due-date"
+            value={dueDate}
+            onChange={setDueDate}
+            disabled={loading}
+          />
+
+          <p className="mt-2 text-xs text-muted">
+            Acompanhe o prazo desta atividade no calendário.
+          </p>
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

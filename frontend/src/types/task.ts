@@ -15,6 +15,7 @@ export interface Task {
   priority: TaskPriority;
   status: TaskStatus;
   project_id: number | null;
+  due_date: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -33,6 +34,7 @@ export interface CreateTaskData {
   priority: TaskPriority;
   status: TaskStatus;
   project_id?: number | null;
+  due_date?: string | null;
 }
 
 export type UpdateTaskData =

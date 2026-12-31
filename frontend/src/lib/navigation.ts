@@ -47,7 +47,7 @@ export const workspaceNavigation: NavigationItem[] = [
     label: "Calendário",
     href: "/dashboard/calendar",
     icon: CalendarDays,
-    available: false,
+    available: true,
   },
   {
     label: "Equipes",
