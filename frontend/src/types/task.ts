@@ -1,4 +1,4 @@
-﻿export type TaskStatus =
+export type TaskStatus =
   | "pending"
   | "in_progress"
   | "completed";
@@ -14,6 +14,7 @@ export interface Task {
   description: string;
   priority: TaskPriority;
   status: TaskStatus;
+  project_id: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -31,6 +32,7 @@ export interface CreateTaskData {
   description: string;
   priority: TaskPriority;
   status: TaskStatus;
+  project_id?: number | null;
 }
 
 export type UpdateTaskData =
@@ -48,7 +50,13 @@ export type TaskSort =
   | "priority"
   | "title";
 
+export type TaskProjectFilter =
+  | "all"
+  | "none"
+  | number;
+
 export interface TaskFilters {
+  project: TaskProjectFilter;
   search: string;
   status: TaskStatusFilter;
   priority: TaskPriorityFilter;

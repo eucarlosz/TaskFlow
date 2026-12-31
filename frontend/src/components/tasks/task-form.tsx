@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ProjectSelect } from "@/components/tasks/project-select";
+import type { Project } from "@/types/project";
 
 import {
   TASK_PRIORITY_LABELS,
@@ -29,6 +31,7 @@ import type {
 } from "@/types/task";
 
 interface TaskFormProps {
+  projects: Project[];
   task?: Task;
   initialStatus?: TaskStatus;
   onClose: () => void;
@@ -45,6 +48,7 @@ const fieldClass = `
 `;
 
 export function TaskForm({
+  projects,
   initialStatus = "pending",
   task,
   onClose,
@@ -66,6 +70,9 @@ export function TaskForm({
 
   const [status, setStatus] =
     useState<TaskStatus>(task?.status ?? initialStatus);
+
+  const [projectId, setProjectId] =
+    useState<number | null>(task?.project_id ?? null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -101,6 +108,7 @@ export function TaskForm({
       await onSubmit({
         title: title.trim(),
         description: description.trim(),
+        project_id: projectId,
         priority,
         status,
       });
@@ -216,6 +224,13 @@ export function TaskForm({
             className={`${fieldClass} resize-y`}
           />
         </div>
+
+        <ProjectSelect
+          projects={projects}
+          value={projectId}
+          onChange={setProjectId}
+          disabled={loading}
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

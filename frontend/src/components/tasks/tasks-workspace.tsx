@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import type { Project } from "@/types/project";
 import { Toaster, toast } from "sonner";
 import { useTheme } from "next-themes";
 
@@ -26,10 +27,12 @@ import type {
 
 interface TasksWorkspaceProps {
   initialTasks: Task[];
+  projects: Project[];
 }
 
 export function TasksWorkspace({
   initialTasks,
+  projects,
 }: TasksWorkspaceProps) {
   const router = useRouter();
   const { resolvedTheme } = useTheme();
@@ -183,6 +186,7 @@ export function TasksWorkspace({
       <TaskOverview tasks={tasks} />
 
       <TasksToolbar
+        projects={projects}
         filters={filters}
         totalTasks={totalTasks}
         visibleTasks={visibleTasks}
@@ -192,6 +196,7 @@ export function TasksWorkspace({
       />
 
       <TasksTable
+        projects={projects}
         tasks={filteredTasks}
         filtered={tasks.length > 0 && hasActiveFilters}
         onCreate={openCreateForm}
@@ -202,6 +207,7 @@ export function TasksWorkspace({
 
       {formOpen && (
         <TaskForm
+          projects={projects}
           key={editingTask?.id ?? "new"}
           task={editingTask ?? undefined}
           onClose={closeForm}

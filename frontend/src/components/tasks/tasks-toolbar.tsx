@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Search,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import type { Project } from "@/types/project";
 
 import {
   TASK_STATUS_LABELS,
@@ -25,6 +26,7 @@ import type {
 } from "@/types/task";
 
 interface TasksToolbarProps {
+  projects: Project[];
   filters: TaskFilters;
   totalTasks: number;
   visibleTasks: number;
@@ -45,6 +47,7 @@ const selectClass = `
 `;
 
 export function TasksToolbar({
+  projects,
   filters,
   totalTasks,
   visibleTasks,
@@ -87,7 +90,7 @@ export function TasksToolbar({
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div className="relative">
           <Search
             size={18}
@@ -158,6 +161,34 @@ export function TasksToolbar({
           {TASK_PRIORITY_OPTIONS.map((priority) => (
             <option key={priority} value={priority}>
               {TASK_PRIORITY_LABELS[priority]}
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filtrar por projeto"
+          value={filters.project}
+          onChange={(event) => {
+            const value = event.target.value;
+
+            onChange(
+              "project",
+              value === "all" || value === "none"
+                ? value
+                : Number(value)
+            );
+          }}
+          className={selectClass}
+        >
+          <option value="all">Todos os projetos</option>
+          <option value="none">Sem projeto</option>
+
+          {projects.map((project) => (
+            <option key={project.id} value={project.id}>
+              {project.name}
+              {project.status === "archived"
+                ? " (Arquivado)"
+                : ""}
             </option>
           ))}
         </select>

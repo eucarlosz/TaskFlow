@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import type { Project } from "@/types/project";
 
 import { useState } from "react";
 
@@ -45,6 +47,7 @@ import type {
 
 interface KanbanBoardProps {
   tasks: Task[];
+  projects: Project[];
   disabled?: boolean;
   onMove?: (
     taskId: number,
@@ -64,6 +67,7 @@ const collisionDetection: CollisionDetection = (args) => {
 };
 
 export function KanbanBoard({
+  projects,
   tasks,
   disabled = false,
   onMove,
@@ -156,6 +160,7 @@ export function KanbanBoard({
             <KanbanColumn
               config={column}
               tasks={groups[column.id]}
+              projects={projects}
               disabled={disabled || !onMove}
               onCreate={onCreate}
               onEdit={onEdit}
@@ -170,6 +175,9 @@ export function KanbanBoard({
           <div className="pointer-events-none rotate-2">
             <KanbanCard
               task={activeTask}
+              project={projects.find(
+                (project) => project.id === activeTask.project_id
+              )}
               dragging
             />
           </div>

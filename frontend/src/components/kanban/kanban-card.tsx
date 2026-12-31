@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CalendarDays,
@@ -13,9 +13,12 @@ import {
 } from "@/components/tasks/task-priority-badge";
 
 import type { Task } from "@/types/task";
+import type { Project } from "@/types/project";
+import { TaskProjectBadge } from "@/components/tasks/task-project-badge";
 
 interface KanbanCardProps {
   task: Task;
+  project?: Project;
   onEdit?: (task: Task) => void;
   onDelete?: (task: Task) => void;
   dragging?: boolean;
@@ -37,6 +40,7 @@ const dateFormatter = new Intl.DateTimeFormat(
 );
 
 export function KanbanCard({
+  project,
   task,
   onEdit,
   onDelete,
@@ -90,6 +94,12 @@ export function KanbanCard({
       <h3 className="wrap-break-word text-sm font-semibold leading-relaxed">
         {task.title}
       </h3>
+
+      {project && (
+        <div className="mt-2">
+          <TaskProjectBadge project={project} />
+        </div>
+      )}
 
       {task.description && (
         <div className="mt-2 flex items-start gap-2">

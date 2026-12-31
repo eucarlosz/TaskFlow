@@ -1,4 +1,5 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
+import { getProjects } from "@/lib/projects";
 
 import {
   KanbanWorkspace,
@@ -7,10 +8,13 @@ import {
 import { getTasks } from "@/lib/tasks";
 
 async function KanbanContent() {
-  const tasks = await getTasks();
+  const [tasks, projects] = await Promise.all([
+    getTasks(),
+    getProjects(),
+  ]);
 
   return (
-    <KanbanWorkspace initialTasks={tasks} />
+    <KanbanWorkspace initialTasks={tasks} projects={projects} />
   );
 }
 

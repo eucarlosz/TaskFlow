@@ -1,9 +1,10 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 
 from backend.app.core.config import get_settings
 
 from backend.app.api.routes.tasks import router as tasks_router
 from backend.app.api.routes.auth import router as auth_router
+from backend.app.api.routes.projects import router as projects_router
 
 
 settings = get_settings()
@@ -24,6 +25,11 @@ app.include_router(
 
 app.include_router(
     auth_router,
+    prefix=settings.API_V1_PREFIX,
+)
+
+app.include_router(
+    projects_router,
     prefix=settings.API_V1_PREFIX,
 )
 

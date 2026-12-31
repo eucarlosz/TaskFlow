@@ -1,4 +1,5 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
+import { getProjects } from "@/lib/projects";
 import { connection } from "next/server";
 
 import {
@@ -22,10 +23,13 @@ async function TasksContent() {
 
   await requireUser();
 
-  const tasks = await getTasks();
+  const [tasks, projects] = await Promise.all([
+    getTasks(),
+    getProjects(),
+  ]);
 
   return (
-    <TasksWorkspace initialTasks={tasks} />
+    <TasksWorkspace initialTasks={tasks} projects={projects} />
   );
 }
 

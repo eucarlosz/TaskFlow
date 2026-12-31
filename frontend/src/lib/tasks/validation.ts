@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 
 import { BackendError } from "@/lib/auth/backend";
 
@@ -29,22 +29,21 @@ function validateTitle(value: unknown): string {
   return title;
 }
 
-function validateDescription(
-  value: unknown
-): string {
-  if (typeof value !== "string") {
+function validateDescription(value: unknown): string {
+  if (
+    typeof value !== "string" ||
+    value.trim().length > 2000
+  ) {
     throw new BackendError(
       422,
-      "Informe uma descrição válida."
+      "A descrição deve conter até 2000 caracteres."
     );
   }
 
   return value.trim();
 }
 
-function validatePriority(
-  value: unknown
-): TaskPriority {
+function validatePriority(value: unknown): TaskPriority {
   if (
     value !== "low" &&
     value !== "medium" &&
@@ -59,9 +58,7 @@ function validatePriority(
   return value;
 }
 
-function validateStatus(
-  value: unknown
-): TaskStatus {
+function validateStatus(value: unknown): TaskStatus {
   if (
     value !== "pending" &&
     value !== "in_progress" &&
@@ -70,6 +67,28 @@ function validateStatus(
     throw new BackendError(
       422,
       "Selecione um status válido."
+    );
+  }
+
+  return value;
+}
+
+function validateProjectId(
+  value: unknown
+): number | null {
+  if (value === null) {
+    return null;
+  }
+
+  if (
+    typeof value !== "number" ||
+    !Number.isSafeInteger(value) ||
+    value < 1 ||
+    value > 2147483647
+  ) {
+    throw new BackendError(
+      422,
+      "Selecione um projeto válido."
     );
   }
 
@@ -99,6 +118,12 @@ export function validateCreateTask(
         ? "pending"
         : body.status
     ),
+
+    project_id: validateProjectId(
+      body.project_id === undefined
+        ? null
+        : body.project_id
+    ),
   };
 }
 
@@ -118,13 +143,17 @@ export function validateUpdateTask(
   }
 
   if ("priority" in body) {
-    data.priority = validatePriority(
-      body.priority
-    );
+    data.priority = validatePriority(body.priority);
   }
 
   if ("status" in body) {
     data.status = validateStatus(body.status);
+  }
+
+  if ("project_id" in body) {
+    data.project_id = validateProjectId(
+      body.project_id
+    );
   }
 
   if (Object.keys(data).length === 0) {
@@ -137,19 +166,11 @@ export function validateUpdateTask(
   return data;
 }
 
-export function validateTaskId(
-  value: string
-): number {
-  if (!/^[1-9]\d*$/.test(value)) {
-    throw new BackendError(
-      400,
-      "Identificador de tarefa inválido."
-    );
-  }
-
+export function validateTaskId(value: string): number {
   const id = Number(value);
 
   if (
+    !/^[1-9]\d*$/.test(value) ||
     !Number.isSafeInteger(id) ||
     id > 2147483647
   ) {

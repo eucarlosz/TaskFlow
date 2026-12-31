@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   ListTodo,
@@ -20,9 +20,12 @@ import {
 } from "@/components/tasks/tasks-empty";
 
 import type { Task } from "@/types/task";
+import type { Project } from "@/types/project";
+import { TaskProjectBadge } from "@/components/tasks/task-project-badge";
 
 interface TasksTableProps {
   tasks: Task[];
+  projects: Project[];
   filtered?: boolean;
   onCreate?: () => void;
   onEdit?: (task: Task) => void;
@@ -40,6 +43,7 @@ function formatDate(value: string): string {
 }
 
 export function TasksTable({
+  projects,
   tasks,
   filtered = false,
   onCreate,
@@ -159,6 +163,16 @@ export function TasksTable({
                           {task.title}
                         </p>
 
+                        {task.project_id !== null && (
+                          <div className="mt-2">
+                            <TaskProjectBadge
+                              project={projects.find(
+                                (project) => project.id === task.project_id
+                              )}
+                            />
+                          </div>
+                        )}
+                        
                         {task.description && (
                           <p className="mt-1 line-clamp-2 break-words text-xs leading-relaxed text-muted">
                             {task.description}
@@ -199,6 +213,16 @@ export function TasksTable({
                     {task.title}
                   </h3>
 
+                  {task.project_id !== null && (
+                    <div className="mt-2">
+                      <TaskProjectBadge
+                        project={projects.find(
+                          (project) => project.id === task.project_id
+                        )}
+                      />
+                    </div>
+                  )}
+                  
                   {task.description && (
                     <p className="mt-2 break-words text-sm leading-relaxed text-muted">
                       {task.description}

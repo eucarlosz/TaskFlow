@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import type { Project } from "@/types/project";
 
 import { useDraggable } from "@dnd-kit/core";
 import { GripVertical } from "lucide-react";
@@ -11,12 +13,14 @@ import type { Task } from "@/types/task";
 
 interface DraggableCardProps {
   task: Task;
+  project?: Project;
   disabled?: boolean;
   onEdit?: (task: Task) => void;
   onDelete?: (task: Task) => void;
 }
 
 export function DraggableCard({
+  project,
   task,
   disabled = false,
   onEdit,
@@ -49,6 +53,7 @@ export function DraggableCard({
     >
       <KanbanCard
         task={task}
+        project={project}
         onEdit={disabled ? undefined : onEdit}
         onDelete={disabled ? undefined : onDelete}
         dragging={isDragging}

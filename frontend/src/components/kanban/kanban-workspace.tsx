@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import type { Project } from "@/types/project";
 import { useTheme } from "next-themes";
 import { Toaster, toast } from "sonner";
 import {
@@ -41,10 +42,12 @@ import type {
 
 interface KanbanWorkspaceProps {
   initialTasks: Task[];
+  projects: Project[];
 }
 
 export function KanbanWorkspace({
   initialTasks,
+  projects,
 }: KanbanWorkspaceProps) {
   const router = useRouter();
   const { resolvedTheme } = useTheme();
@@ -273,6 +276,7 @@ export function KanbanWorkspace({
       />
 
       <TasksToolbar
+        projects={projects}
         filters={filters}
         totalTasks={totalTasks}
         visibleTasks={visibleTasks}
@@ -317,6 +321,7 @@ export function KanbanWorkspace({
       )}
 
       <KanbanBoard
+        projects={projects}
         tasks={filteredTasks}
         disabled={
           isUpdating ||
@@ -331,6 +336,7 @@ export function KanbanWorkspace({
 
       {formOpen && (
         <TaskForm
+          projects={projects}
           key={editingTask?.id ?? `new-${createStatus}`}
           task={editingTask ?? undefined}
           initialStatus={createStatus}

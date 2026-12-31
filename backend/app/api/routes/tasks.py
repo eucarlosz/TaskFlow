@@ -1,4 +1,4 @@
-from typing import Annotated
+﻿from typing import Annotated
 
 from fastapi import (
     APIRouter,
@@ -11,6 +11,10 @@ from fastapi import (
 from backend.app.api.dependencies import (
     get_task_service,
     get_current_user,
+)
+
+from backend.app.repositories.postgres_task_repository import (
+    InvalidTaskProjectError,
 )
 
 from backend.app.schemas.task import (
@@ -75,7 +79,14 @@ def create_task(
     data: TaskCreate,
     service: TaskServiceDependency,
 ):
-    return service.create_task(data)
+    try:
+        return service.create_task(data)
+
+    except InvalidTaskProjectError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error),
+        ) from error
 
 
 @router.patch(
@@ -90,7 +101,10 @@ def update_task(
     try:
         return service.update_task(task_id, data)
 
-    except TaskNotFoundError as error:
+    except (
+        TaskNotFoundError,
+        InvalidTaskProjectError,
+    ) as error:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(error),

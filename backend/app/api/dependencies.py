@@ -94,3 +94,27 @@ def get_auth_service(
     repository = UserRepository(db)
 
     return AuthService(repository)
+
+from backend.app.repositories.project_repository import (
+    ProjectRepository,
+)
+
+from backend.app.services.project_service import (
+    ProjectService,
+)
+
+
+def get_project_service(
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[
+        User,
+        Depends(get_current_user),
+    ],
+) -> ProjectService:
+
+    repository = ProjectRepository(
+        db=db,
+        owner_id=current_user.id,
+    )
+
+    return ProjectService(repository)

@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import type { Project } from "@/types/project";
 
 import { Plus, Inbox } from "lucide-react";
 
@@ -18,6 +20,7 @@ import type {
 interface KanbanColumnProps {
   config: KanbanColumnConfig;
   tasks: Task[];
+  projects: Project[];
   disabled?: boolean;
   onCreate?: (status: TaskStatus) => void;
   onEdit?: (task: Task) => void;
@@ -25,6 +28,7 @@ interface KanbanColumnProps {
 }
 
 export function KanbanColumn({
+  projects,
   config,
   tasks,
   disabled = false,
@@ -109,6 +113,7 @@ export function KanbanColumn({
           <DraggableCard
             key={task.id}
             task={task}
+            project={projects.find((project) => project.id === task.project_id)}
             disabled={disabled}
             onEdit={onEdit}
             onDelete={onDelete}

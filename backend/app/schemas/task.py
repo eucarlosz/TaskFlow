@@ -1,7 +1,7 @@
-from datetime import datetime
+﻿from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class TaskStatus(str, Enum):
@@ -34,6 +34,12 @@ class TaskBase(BaseModel):
     priority: TaskPriority = TaskPriority.MEDIUM
     status: TaskStatus = TaskStatus.PENDING
 
+    project_id: int | None = Field(
+        default=None,
+        ge=1,
+        le=2147483647,
+    )
+
 
 class TaskCreate(TaskBase):
     pass
@@ -57,6 +63,23 @@ class TaskUpdate(BaseModel):
 
     priority: TaskPriority | None = None
     status: TaskStatus | None = None
+
+    project_id: int | None = Field(
+        default=None,
+        ge=1,
+        le=2147483647,
+    )
+
+    @model_validator(mode="after")
+    def validate_update(self):
+        for field in ("title", "description", "priority", "status"):
+            if field in self.model_fields_set:
+                if getattr(self, field) is None:
+                    raise ValueError(
+                        f"{field} nao pode ser nulo."
+                    )
+
+        return self
 
 
 class TaskResponse(TaskBase):

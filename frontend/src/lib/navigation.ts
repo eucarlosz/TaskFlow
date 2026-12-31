@@ -1,4 +1,4 @@
-﻿import {
+import {
   LayoutDashboard,
   ListTodo,
   Kanban,
@@ -41,7 +41,7 @@ export const workspaceNavigation: NavigationItem[] = [
     label: "Projetos",
     href: "/dashboard/projects",
     icon: FolderKanban,
-    available: false,
+    available: true,
   },
   {
     label: "Calendário",

@@ -1,5 +1,4 @@
-
-from datetime import datetime, timezone
+﻿from datetime import datetime, timezone
 from threading import Lock
 
 from backend.app.schemas.task import (
@@ -54,7 +53,6 @@ class TaskRepository:
 
             changes = data.model_dump(
                 exclude_unset=True,
-                exclude_none=True,
             )
 
             changes["updated_at"] = datetime.now(

@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   Task,
   TaskFilters,
 } from "@/types/task";
@@ -11,6 +11,7 @@ export const DEFAULT_TASK_FILTERS: TaskFilters = {
   search: "",
   status: "all",
   priority: "all",
+  project: "all",
   sort: "newest",
 };
 
@@ -42,10 +43,17 @@ export function filterTasks(
       filters.priority === "all" ||
       task.priority === filters.priority;
 
+    const matchesProject =
+      filters.project === "all" ||
+      (filters.project === "none"
+        ? task.project_id === null
+        : task.project_id === filters.project);
+
     return (
       matchesSearch &&
       matchesStatus &&
-      matchesPriority
+      matchesPriority &&
+      matchesProject
     );
   });
 
@@ -87,6 +95,7 @@ export function hasActiveTaskFilters(
     filters.search.trim() !== "" ||
     filters.status !== "all" ||
     filters.priority !== "all" ||
+    filters.project !== "all" ||
     filters.sort !== "newest"
   );
 }
